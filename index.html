@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chiral Molecules</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel" aria-label="Chiral molecule examples and controls">
+        <header class="intro">
+          <p class="eyebrow">Stereochemistry</p>
+          <h1>Chiral molecules</h1>
+          <p>
+            Molecules that are non-superimposable mirror images are called
+            <strong>enantiomers</strong>.
+          </p>
+        </header>
+
+        <section class="panel-section" aria-labelledby="examples-title">
+          <h2 id="examples-title">Examples</h2>
+          <div class="molecule-list" id="moleculeList"></div>
+        </section>
+
+        <section class="panel-section explanation" aria-labelledby="why-title">
+          <h2 id="why-title">Why This One Is Chiral</h2>
+          <p id="reasonText"></p>
+          <dl class="fact-list">
+            <div>
+              <dt>Chiral center</dt>
+              <dd id="centerText"></dd>
+            </div>
+            <div>
+              <dt>Attached groups</dt>
+              <dd id="groupsText"></dd>
+            </div>
+            <div>
+              <dt>Mirror result</dt>
+              <dd id="mirrorText"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel-section controls" aria-labelledby="animation-title">
+          <h2 id="animation-title">Animation</h2>
+          <div class="control-row">
+            <button class="icon-button" id="playPause" type="button" title="Pause animation" aria-label="Pause animation">||</button>
+            <div class="segmented" role="group" aria-label="Scene mode">
+              <button type="button" class="mode-button active" data-mode="mirror">Mirror</button>
+              <button type="button" class="mode-button" data-mode="overlay">Overlay</button>
+            </div>
+          </div>
+          <label class="range-control">
+            <span>Rotation speed</span>
+            <input id="speedControl" type="range" min="0" max="1.8" step="0.05" value="0.85">
+          </label>
+        </section>
+      </aside>
+
+      <main class="stage" aria-label="Animated chiral molecule viewer">
+        <canvas id="scene" aria-label="Animated molecule and mirror image"></canvas>
+        <div class="stage-copy">
+          <p class="stage-kicker" id="sceneKicker">Mirror image pair</p>
+          <h2 id="moleculeTitle"></h2>
+          <p id="sceneCaption"></p>
+        </div>
+        <div class="stage-status" id="statusText" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
